@@ -1,0 +1,3 @@
+# The ad_batch module itself needs nothing. These are for the example / sending batches:
+ldap3>=2.9
+pycryptodome>=3.10   # supplies MD4 for NTLM binds on OpenSSL 3

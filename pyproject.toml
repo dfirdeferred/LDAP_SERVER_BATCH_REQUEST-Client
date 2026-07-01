@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ad-batch-request"
+version = "0.1.0"
+description = "Dependency-free client for the Active Directory BATCH_REQUEST extended operation (1.2.840.113556.1.4.2212)."
+readme = "README.md"
+requires-python = ">=3.8"
+license = { file = "LICENSE" }
+authors = [{ name = "DFIRdeferred" }]
+keywords = ["active-directory", "ldap", "batch-request", "ms-adts", "security"]
+classifiers = [
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: System :: Systems Administration :: Authentication/Directory :: LDAP",
+    "Topic :: Security",
+]
+# The ad_batch module has NO runtime dependencies; it only builds/parses bytes.
+dependencies = []
+
+# Extras for actually sending batches (the example uses these):
+[project.optional-dependencies]
+send = ["ldap3>=2.9", "pycryptodome>=3.10"]
+
+[project.urls]
+Homepage = "https://github.com/dfirdeferred/LDAP_SERVER_BATCH_REQUEST-Client"
+
+[tool.setuptools]
+py-modules = ["ad_batch"]
